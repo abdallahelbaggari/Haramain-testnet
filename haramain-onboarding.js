@@ -3,12 +3,12 @@
 (function () {
   'use strict';
   var STEPS = [
-    { img: 'p_plane', a: 'Begin your', b: 'sacred journey', t: 'Plan, prepare and make your Hajj or Umrah with ease, from the very first step.' },
-    { img: 'p_kaaba', a: 'Experience', b: 'Makkah', t: 'Every ritual step by step, Tawaf and Sa\'i counters, and prayer times for the Haram.' },
-    { img: 'p_madinah', a: 'Discover', b: 'Madinah', t: 'Visit the Prophet\'s Mosque ﷺ with duas, the Quran and calm guidance.' },
-    { img: 'p_airport', a: 'Travel with', b: 'confidence', t: 'Packing list, documents and your health card, from the airport to your hotel.' },
-    { img: 'p_pilgrims', a: 'Safe at', b: 'every step', t: 'Saudi emergency numbers, family check-ins and crowd safety tips, always at hand.' },
-    { img: 'p_quran', a: 'Your spiritual', b: 'companion', t: 'Guidance, worship tools and support for your Hajj and Umrah, in one place.' }
+    { img: 'p_plane', pos: '38% 50%', a: 'Begin your', b: 'sacred journey', t: 'From your first plan to your final farewell, every step of your Hajj and Umrah in one trusted app.' },
+    { img: 'p_kaaba', pos: '50% 40%', a: 'Experience', b: 'Makkah', t: 'Every ritual explained step by step, with Tawaf and Sa\'i counters and prayer times for the Haram.' },
+    { img: 'p_madinah', pos: '50% 40%', a: 'Discover', b: 'Madinah', t: 'Visit the Prophet\'s Mosque ﷺ with duas, the Holy Quran and calm, clear guidance.' },
+    { img: 'p_airport', pos: '50% 45%', a: 'Travel with', b: 'confidence', t: 'Your packing list, travel documents and health card, organised from departure to arrival.' },
+    { img: 'p_pilgrims', pos: '64% 50%', a: 'Safe at', b: 'every step', t: 'Saudi emergency numbers, family location sharing and crowd safety guidance, always within reach.' },
+    { img: 'p_quran', pos: '50% 45%', a: 'Your spiritual', b: 'companion', t: 'Guidance, worship tools and trusted support for your Hajj and Umrah, all in one place.' }
   ];
   var DUR = 6500, root = 'onboarding/';
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -18,12 +18,12 @@
     if (!landing || getComputedStyle(landing).display === 'none') return;
     var el = document.createElement('section'); el.id = 'hob'; el.setAttribute('aria-label', 'Welcome to Haramain');
     el.innerHTML =
-      '<div class="hob-media">' + STEPS.map(function (s, i) { return '<img class="hob-img' + (i === 0 ? ' on' : '') + '" alt="" ' + (i < 2 ? 'src' : 'data-src') + '="' + root + s.img + '.jpg">'; }).join('') +
+      '<div class="hob-media">' + STEPS.map(function (s, i) { return '<div class="hob-img' + (i === 0 ? ' on' : '') + '"><i style="background-image:url(' + root + s.img + '-bg.webp)"></i><img alt="" decoding="async" style="object-position:' + s.pos + '" ' + (i < 2 ? 'src' : 'data-src') + '="' + root + s.img + '.webp"></div>'; }).join('') +
         '<div class="hob-shade"></div></div>' +
-      '<header class="hob-top"><div class="hob-brand"><img src="logo.svg" alt=""><div><b>Haramain</b><small>Your Hajj &amp; Umrah companion</small></div></div>' +
-        '<div class="hob-right"><span class="hob-count" id="hob-count">1 / ' + STEPS.length + '</span><button type="button" class="hob-skip">Skip</button></div></header>' +
+      '<header class="hob-top"><div class="hob-brand"><img src="logo.svg" alt=""><b>Haramain</b></div>' +
+        '<div class="hob-right"><span class="hob-count" id="hob-count" dir="ltr">1 / ' + STEPS.length + '</span><button type="button" class="hob-skip">Skip</button></div></header>' +
       '<div class="hob-panel">' +
-        '<div class="hob-copy">' + STEPS.map(function (s, i) { return '<div class="hob-txt' + (i === 0 ? ' on' : '') + '"><h2>' + s.a + '<span>' + s.b + '</span></h2><p>' + s.t + '</p></div>'; }).join('') + '</div>' +
+        '<div class="hob-copy" data-hmi-ctx="onb">' + STEPS.map(function (s, i) { return '<div class="hob-txt' + (i === 0 ? ' on' : '') + '"><h2>' + s.a + '<span>' + s.b + '</span></h2><p>' + s.t + '</p></div>'; }).join('') + '</div>' +
         '<div class="hob-bars" aria-hidden="true">' + STEPS.map(function () { return '<i><b></b></i>'; }).join('') + '</div>' +
         '<div class="hob-actions"><button type="button" class="hob-next" aria-label="Next">Next <span>→</span></button></div>' +
         '<div class="hob-final"><button type="button" class="hob-pi"><span>π</span> Sign in with Pi</button><button type="button" class="hob-guest">Continue as guest</button></div>' +
@@ -34,7 +34,7 @@
 
     var imgs = el.querySelectorAll('.hob-img'), txts = el.querySelectorAll('.hob-txt'), bars = el.querySelectorAll('.hob-bars b');
     var i = 0, t0 = performance.now(), paused = false, pausedAt = 0, raf = 0;
-    function load(k) { var im = imgs[k]; if (im && im.dataset.src) { im.src = im.dataset.src; im.removeAttribute('data-src'); } }
+    function load(k) { var im = imgs[k] && imgs[k].querySelector('img'); if (im && im.dataset.src) { im.src = im.dataset.src; im.removeAttribute('data-src'); } }
     function go(k) {
       k = Math.max(0, Math.min(STEPS.length - 1, k)); if (k === i && k !== 0) return;
       imgs[i].classList.remove('on'); txts[i].classList.remove('on');

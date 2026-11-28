@@ -3,7 +3,7 @@
    wording of their sources. */
 (function () {
   'use strict';
-  var OK = { ar: 1, ha: 1, ur: 1, id: 1, tr: 1 }, V = 'd5bd651c5b';
+  var OK = { ar: 1, ha: 1, ur: 1, id: 1, tr: 1 }, V = '65a69f386b';
   var DICT = {}, D = null, lang = 'en', want = 'en';
   try { want = localStorage.getItem('hm_v1_lang') || 'en'; } catch (e) {}
   var orig = new WeakMap(), last = new WeakMap(), aorig = new WeakMap();
@@ -60,7 +60,10 @@
     if (skip(n.parentNode)) return;
     var cur = n.nodeValue, src = (orig.has(n) && cur === last.get(n)) ? orig.get(n) : cur;
     orig.set(n, src);
-    var v = D ? tr(src) : null; if (v === null) v = src;
+    var v = null;
+    if (D) { var cx = n.parentNode.closest && n.parentNode.closest('[data-hmi-ctx]'), ck = cx && (cx.getAttribute('data-hmi-ctx') + '|' + src.trim());
+      v = (ck && typeof D[ck] === 'string') ? src.replace(src.trim(), D[ck]) : tr(src); }
+    if (v === null) v = src;
     if (v !== cur) { last.set(n, v); n.nodeValue = v; } else last.set(n, cur);
   }
   function attrs(el) {
