@@ -1,17 +1,43 @@
-/* Haramain onboarding — seven photo scenes that play like a short film (slow camera movement, auto-advance),
+/* Haramain onboarding — six scenes that play like a short film (slow camera movement, auto-advance),
    swipe or tap Next to move, Skip jumps to the last page. Shown whenever the sign-in page would show. */
 (function () {
   'use strict';
   var STEPS = [
-    { img: 'p_plane', pos: '38% 50%', a: 'Begin your', b: 'sacred journey', t: 'From your first plan to your final farewell, every step of your Hajj and Umrah in one trusted app.' },
+    { img: 'p_plane', pos: '38% 50%', a: 'Begin your', b: 'sacred journey', t: 'Plan, prepare and perform your Hajj and Umrah with one trusted companion, from the first step to the last.' },
     { img: 'p_kaaba', pos: '50% 40%', a: 'Experience', b: 'Makkah', t: 'Every ritual explained step by step, with Tawaf and Sa\'i counters and prayer times for the Haram.' },
     { img: 'p_madinah', pos: '50% 40%', a: 'Discover', b: 'Madinah', t: 'Visit the Prophet\'s Mosque ﷺ with duas, the Holy Quran and calm, clear guidance.' },
-    { img: 'p_w_send', pos: '50% 40%', still: 1, a: 'Send Pi', b: 'in seconds', t: 'Pay any Pioneer by @username or wallet address, with a receipt for every payment.' },
-    { img: 'p_w_shop', pos: '50% 40%', still: 1, a: 'Pay shops', b: 'in seconds', t: 'Pay in Pi at shops and hotels around the Haram, with a verified receipt every time.' },
-    { img: 'p_w_family', pos: '50% 40%', still: 1, a: 'Pay together', b: 'as a family', t: 'Share hotel, transport and meals with your family and group, with a receipt for every payment.' },
-    { img: 'p_w_rate', pos: '50% 40%', still: 1, a: 'Your Pi,', b: 'clear and verified', t: 'Live Pi rates in your currency and receipts anyone can check on the Pi blockchain.' }
+    { img: 'p_w_shop', pos: '50% 40%', still: 1, a: 'Pay shops', b: 'in seconds', t: 'Scan, pay and keep a verified receipt at shops and hotels around the Haram.' },
+    { img: 'p_w_group', pos: '50% 40%', still: 1, a: 'Share costs', b: 'with your group', t: 'Split transport, meals and stays with your Hajj group, and see who has paid at a glance.' },
+    { img: 'p_night', pos: '30% 50%', still: 1, live: 1, a: 'Your Pi,', b: 'clear and verified', t: 'Live Pi rates in your currency, with receipts anyone can verify on the Pi blockchain.' }
   ];
   var DUR = 6500, root = 'onboarding/';
+  // live Pi rate shown on the phone in the last scene (real data from /pi-price; nothing shown until it arrives)
+  var PHONE = '<div class="hob-phone" aria-hidden="true"><div class="hob-ph-scr"><div class="hob-ph-hd"><img src="logo.svg" alt=""><b>Haramain Wallet</b></div>' +
+    '<div class="hob-ph-bd"><div class="hob-ph-row"><span class="hob-ph-l">Pi rate</span><span class="hob-ph-live"><i></i>Live</span></div>' +
+    '<div class="hob-ph-one" dir="ltr">1 π =</div><div class="hob-ph-big" id="hob-ph-big" dir="ltr">…</div>' +
+    '<div class="hob-ph-chg" id="hob-ph-chg" dir="ltr"></div><svg class="hob-ph-sp" id="hob-ph-sp" viewBox="0 0 100 34" preserveAspectRatio="none"></svg>' +
+    '<div class="hob-ph-alt" id="hob-ph-alt" dir="ltr"></div><div class="hob-ph-up"><span>Updated</span> <b id="hob-ph-up" dir="ltr">…</b></div></div></div></div>';
+  function fmt(v, c) {
+    if (v == null || !isFinite(v)) return '…';
+    var d = v < 1 ? 4 : v < 100 ? 2 : 0;
+    try { return new Intl.NumberFormat('en', { style: 'currency', currency: c, minimumFractionDigits: d, maximumFractionDigits: d }).format(v); } catch (e) { return v.toFixed(d) + ' ' + c; }
+  }
+  function paintRate() {
+    var P = window.PiPrice, d = P && P.get(); if (!d || !d.usd) return;
+    var loc = (P.local && P.local().code) || 'USD', main = loc === 'USD' ? 'SAR' : loc, mv = P.rateIn(main), alt = main === 'USD' ? null : d.usd;
+    if (mv == null) { main = 'USD'; mv = d.usd; alt = d.sar; }
+    var q = function (id) { return document.getElementById(id); };
+    if (!q('hob-ph-big')) return;
+    q('hob-ph-big').textContent = fmt(mv, main);
+    q('hob-ph-alt').textContent = alt ? '1 π = ' + fmt(alt, main === 'USD' ? 'SAR' : 'USD') : '';
+    var ch = +d.change24h || 0; q('hob-ph-chg').textContent = (ch >= 0 ? '▲ ' : '▼ ') + Math.abs(ch).toFixed(2) + '% · 24h';
+    q('hob-ph-chg').className = 'hob-ph-chg ' + (ch >= 0 ? 'hob-up' : 'hob-dn');
+    var t = d.updated ? new Date(d.updated) : new Date(); q('hob-ph-up').textContent = isNaN(t) ? '' : t.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    var sp = d.spark || [];
+    if (sp.length > 2) { var mn = Math.min.apply(0, sp), mx = Math.max.apply(0, sp), r = (mx - mn) || 1;
+      var pts = sp.map(function (v, k) { return (k / (sp.length - 1) * 100).toFixed(2) + ',' + (30 - (v - mn) / r * 26).toFixed(2); }).join(' ');
+      q('hob-ph-sp').innerHTML = '<polyline points="0,34 ' + pts + ' 100,34" fill="rgba(25,186,113,.16)" stroke="none"/><polyline points="' + pts + '" fill="none" stroke="#19BA71" stroke-width="1.6" vector-effect="non-scaling-stroke"/>'; }
+  }
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function build() {
@@ -19,7 +45,7 @@
     if (!landing || getComputedStyle(landing).display === 'none') return;
     var el = document.createElement('section'); el.id = 'hob'; el.setAttribute('aria-label', 'Welcome to Haramain');
     el.innerHTML =
-      '<div class="hob-media">' + STEPS.map(function (s, i) { return '<div class="hob-img' + (i === 0 ? ' on' : '') + '"><i style="background-image:url(' + root + s.img + '-bg.webp)"></i><img alt="" decoding="async" style="object-position:' + s.pos + '" ' + (i < 2 ? 'src' : 'data-src') + '="' + root + s.img + '.webp?v=3"></div>'; }).join('') +
+      '<div class="hob-media">' + STEPS.map(function (s, i) { return '<div class="hob-img' + (i === 0 ? ' on' : '') + '"><i style="background-image:url(' + root + s.img + '-bg.webp)"></i><img alt="" decoding="async" style="object-position:' + s.pos + '" ' + (i < 2 ? 'src' : 'data-src') + '="' + root + s.img + '.webp?v=4">' + (s.live ? PHONE : '') + '</div>'; }).join('') +
         '<div class="hob-shade"></div></div>' +
       '<header class="hob-top"><div class="hob-brand"><img src="logo.svg" alt=""><b>Haramain</b></div>' +
         '<div class="hob-right"><span class="hob-count" id="hob-count" dir="ltr">1 / ' + STEPS.length + '</span><button type="button" class="hob-skip">Skip</button></div></header>' +
@@ -69,6 +95,8 @@
       if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(i + (dx < 0 ? 1 : -1));
     }, { passive: true });
     document.addEventListener('keydown', function k(e) { if (!document.body.contains(el)) return document.removeEventListener('keydown', k); if (e.key === 'ArrowRight') go(i + 1); if (e.key === 'ArrowLeft') go(i - 1); });
+    if (window.PiPrice) { try { PiPrice.watch(); } catch (e) {} }
+    var rt = setInterval(function () { if (!document.body.contains(el)) return clearInterval(rt); paintRate(); }, 2000); paintRate();
     window.HOB = { go: go };
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(build, 30); }); else setTimeout(build, 30);
