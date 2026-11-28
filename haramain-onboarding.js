@@ -1,4 +1,4 @@
-/* Haramain onboarding — six photo scenes that play like a short film (slow camera movement, auto-advance),
+/* Haramain onboarding — seven photo scenes that play like a short film (slow camera movement, auto-advance),
    swipe or tap Next to move, Skip jumps to the last page. Shown whenever the sign-in page would show. */
 (function () {
   'use strict';
@@ -6,9 +6,10 @@
     { img: 'p_plane', pos: '38% 50%', a: 'Begin your', b: 'sacred journey', t: 'From your first plan to your final farewell, every step of your Hajj and Umrah in one trusted app.' },
     { img: 'p_kaaba', pos: '50% 40%', a: 'Experience', b: 'Makkah', t: 'Every ritual explained step by step, with Tawaf and Sa\'i counters and prayer times for the Haram.' },
     { img: 'p_madinah', pos: '50% 40%', a: 'Discover', b: 'Madinah', t: 'Visit the Prophet\'s Mosque ﷺ with duas, the Holy Quran and calm, clear guidance.' },
-    { img: 'p_airport', pos: '50% 45%', a: 'Travel with', b: 'confidence', t: 'Your packing list, travel documents and health card, organised from departure to arrival.' },
-    { img: 'p_pilgrims', pos: '64% 50%', a: 'Safe at', b: 'every step', t: 'Saudi emergency numbers, family location sharing and crowd safety guidance, always within reach.' },
-    { img: 'p_quran', pos: '50% 45%', a: 'Your spiritual', b: 'companion', t: 'Guidance, worship tools and trusted support for your Hajj and Umrah, all in one place.' }
+    { img: 'p_w_send', pos: '50% 40%', still: 1, a: 'Send Pi', b: 'in seconds', t: 'Pay any Pioneer by @username or wallet address, with a receipt for every payment.' },
+    { img: 'p_w_shop', pos: '50% 40%', still: 1, a: 'Pay shops', b: 'in seconds', t: 'Pay in Pi at shops and hotels around the Haram, with a verified receipt every time.' },
+    { img: 'p_w_family', pos: '50% 40%', still: 1, a: 'Pay together', b: 'as a family', t: 'Share hotel, transport and meals with your family and group, with a receipt for every payment.' },
+    { img: 'p_w_rate', pos: '50% 40%', still: 1, a: 'Your Pi,', b: 'clear and verified', t: 'Live Pi rates in your currency and receipts anyone can check on the Pi blockchain.' }
   ];
   var DUR = 6500, root = 'onboarding/';
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -18,7 +19,7 @@
     if (!landing || getComputedStyle(landing).display === 'none') return;
     var el = document.createElement('section'); el.id = 'hob'; el.setAttribute('aria-label', 'Welcome to Haramain');
     el.innerHTML =
-      '<div class="hob-media">' + STEPS.map(function (s, i) { return '<div class="hob-img' + (i === 0 ? ' on' : '') + '"><i style="background-image:url(' + root + s.img + '-bg.webp)"></i><img alt="" decoding="async" style="object-position:' + s.pos + '" ' + (i < 2 ? 'src' : 'data-src') + '="' + root + s.img + '.webp?v=2"></div>'; }).join('') +
+      '<div class="hob-media">' + STEPS.map(function (s, i) { return '<div class="hob-img' + (i === 0 ? ' on' : '') + '"><i style="background-image:url(' + root + s.img + '-bg.webp)"></i><img alt="" decoding="async" style="object-position:' + s.pos + '" ' + (i < 2 ? 'src' : 'data-src') + '="' + root + s.img + '.webp?v=3"></div>'; }).join('') +
         '<div class="hob-shade"></div></div>' +
       '<header class="hob-top"><div class="hob-brand"><img src="logo.svg" alt=""><b>Haramain</b></div>' +
         '<div class="hob-right"><span class="hob-count" id="hob-count" dir="ltr">1 / ' + STEPS.length + '</span><button type="button" class="hob-skip">Skip</button></div></header>' +
@@ -39,7 +40,7 @@
       k = Math.max(0, Math.min(STEPS.length - 1, k)); if (k === i && k !== 0) return;
       imgs[i].classList.remove('on'); txts[i].classList.remove('on');
       i = k; load(i); load(i + 1);
-      imgs[i].classList.remove('kb'); void imgs[i].offsetWidth; imgs[i].classList.add('on', reduce ? 'still' : 'kb');
+      imgs[i].classList.remove('kb'); void imgs[i].offsetWidth; imgs[i].classList.add('on', reduce || STEPS[i].still ? 'still' : 'kb');
       txts[i].classList.add('on');
       el.querySelector('#hob-count').textContent = (i + 1) + ' / ' + STEPS.length;
       el.classList.toggle('last', i === STEPS.length - 1);
@@ -51,7 +52,7 @@
       if (!paused && p >= 1 && i < STEPS.length - 1) go(i + 1);
       raf = requestAnimationFrame(tick);
     }
-    imgs[0].classList.add(reduce ? 'still' : 'kb'); load(1);
+    imgs[0].classList.add(reduce || STEPS[0].still ? 'still' : 'kb'); load(1);
     raf = requestAnimationFrame(tick);
 
     function close() { cancelAnimationFrame(raf); el.classList.add('out'); document.documentElement.classList.remove('hob-on'); setTimeout(function () { el.remove(); }, 380); }
