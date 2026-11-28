@@ -7,7 +7,7 @@
     { img: 'p_kaaba', pos: '50% 40%', a: 'Experience', b: 'Makkah', t: 'Every ritual explained step by step, with Tawaf and Sa\'i counters and prayer times for the Haram.' },
     { img: 'p_madinah', pos: '50% 40%', a: 'Discover', b: 'Madinah', t: 'Visit the Prophet\'s Mosque ﷺ with duas, the Holy Quran and calm, clear guidance.' },
     { img: 'p_w_shop', pos: '50% 40%', still: 1, a: 'Pay shops', b: 'in seconds', t: 'Scan, pay and keep a verified receipt at shops and hotels around the Haram.' },
-    { img: 'p_w_family', pos: '50% 40%', still: 1, a: 'Pay together', b: 'as a family', t: 'Share hotel, transport and meals with your family, with a receipt for every payment.' },
+    { img: 'p_w_family', pos: '50% 40%', still: 1, a: 'Send Pi to family', b: 'in seconds', t: 'Use Haramain Wallet to send and receive Pi with your family by @username, every transfer verified on the Pi blockchain.' },
     { img: 'p_w_group', pos: '50% 40%', still: 1, a: 'Share costs', b: 'with your group', t: 'Split transport, meals and stays with your Hajj group, and see who has paid at a glance.' },
     { img: 'p_night', pos: '30% 50%', still: 1, live: 1, a: 'Your Pi,', b: 'clear and verified', t: 'Live Pi rates in your currency, with receipts anyone can verify on the Pi blockchain.' }
   ];
@@ -46,7 +46,7 @@
     if (!landing || getComputedStyle(landing).display === 'none') return;
     var el = document.createElement('section'); el.id = 'hob'; el.setAttribute('aria-label', 'Welcome to Haramain');
     el.innerHTML =
-      '<div class="hob-media">' + STEPS.map(function (s, i) { return '<div class="hob-img' + (i === 0 ? ' on' : '') + '"><i style="background-image:url(' + root + s.img + '-bg.webp)"></i><img alt="" decoding="async" style="object-position:' + s.pos + '" ' + (i < 2 ? 'src' : 'data-src') + '="' + root + s.img + '.webp?v=4">' + (s.live ? PHONE : '') + '</div>'; }).join('') +
+      '<div class="hob-media">' + STEPS.map(function (s, i) { return '<div class="hob-img' + (i === 0 ? ' on' : '') + '"><i style="background-image:url(' + root + s.img + '-bg.webp)"></i><img alt="" decoding="async" style="object-position:' + s.pos + '" ' + (i < 2 ? 'src' : 'data-src') + '="' + root + s.img + '.webp?v=6">' + (s.live ? PHONE : '') + '</div>'; }).join('') +
         '<div class="hob-shade"></div></div>' +
       '<header class="hob-top"><div class="hob-brand"><img src="logo.svg" alt=""><b>Haramain</b></div>' +
         '<div class="hob-right"><span class="hob-count" id="hob-count" dir="ltr">1 / ' + STEPS.length + '</span><button type="button" class="hob-skip">Skip</button></div></header>' +
