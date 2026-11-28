@@ -17,7 +17,8 @@
   function use(l) {
     want = OK[l] ? l : 'en';
     if (want !== 'en' && !DICT[want]) { load(want); return; }
-    lang = want; D = lang === 'en' ? null : DICT[lang]; RE = null; all();
+    lang = want; D = lang === 'en' ? null : DICT[lang]; RE = null;
+    document.documentElement.setAttribute('data-hmi', lang); all();
   }
   var RE = null, MONRE = null;
   function prep() {
@@ -97,6 +98,9 @@
     }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTR });
   }
 
+  (function () { var st = document.createElement('style');
+    st.textContent = 'html[data-hmi=ar] .pc-arabic,html[data-hmi=ur] .pc-arabic{display:none}';
+    document.head.appendChild(st); })();
   window.HMI = {
     add: function (l, d) { DICT[l] = d; if (l === want) use(l); },
     use: use, lang: function () { return lang; },
