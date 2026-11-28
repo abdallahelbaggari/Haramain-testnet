@@ -3,13 +3,13 @@
 (function () {
   'use strict';
   var STEPS = [
-    { img: 'p_plane', pos: '38% 50%', a: 'Begin your', b: 'sacred journey', t: 'Plan, prepare and perform your Hajj and Umrah with one trusted companion, from the first step to the last.' },
-    { img: 'p_kaaba', pos: '50% 40%', a: 'Experience', b: 'Makkah', t: 'Every ritual explained step by step, with Tawaf and Sa\'i counters and prayer times for the Haram.' },
-    { img: 'p_madinah', pos: '50% 40%', a: 'Discover', b: 'Madinah', t: 'Visit the Prophet\'s Mosque ﷺ with duas, the Holy Quran and calm, clear guidance.' },
-    { img: 'p_w_shop', pos: '50% 40%', still: 1, a: 'Pay shops', b: 'in seconds', t: 'Scan, pay and keep a verified receipt at shops and hotels around the Haram.' },
-    { img: 'p_w_family', pos: '50% 40%', still: 1, a: 'Send Pi to family', b: 'in seconds', t: 'Use Haramain Wallet to send and receive Pi with your family by @username, every transfer verified on the Pi blockchain.' },
-    { img: 'p_w_group', pos: '50% 40%', still: 1, a: 'Share costs', b: 'with your group', t: 'Split transport, meals and stays with your Hajj group, and see who has paid at a glance.' },
-    { img: 'p_night', pos: '30% 50%', still: 1, live: 1, a: 'Your Pi,', b: 'clear and verified', t: 'Live Pi rates in your currency, with receipts anyone can verify on the Pi blockchain.' }
+    { img: 'p_plane', pos: '38% 50%', a: 'Welcome to', b: 'Haramain', t: 'Your companion for Hajj and Umrah: guidance, worship tools and a Pi wallet in one app.' },
+    { img: 'p_kaaba', pos: '50% 40%', a: 'Makkah,', b: 'step by step', t: 'Each ritual explained in order, with Tawaf and Sa\'i counters and prayer times for the Haram.' },
+    { img: 'p_madinah', pos: '50% 40%', a: 'Madinah,', b: 'with clear guidance', t: 'Visit the Prophet\'s Mosque ﷺ with duas, the Holy Quran and practical guidance.' },
+    { img: 'p_w_shop', pos: '50% 40%', still: 1, a: 'Haramain Wallet', b: 'pay in Pi', t: 'Pay shops and hotels around the Haram by scanning a QR code, with a receipt for every payment.' },
+    { img: 'p_w_family', pos: '50% 40%', still: 1, a: 'Send Pi', b: 'to your family', t: 'Send and receive Pi by @username in seconds. Every transfer is recorded on the Pi blockchain.' },
+    { img: 'p_w_group', pos: '50% 40%', still: 1, a: 'Share costs', b: 'with your group', t: 'Split transport, meals and accommodation, and see who has paid.' },
+    { img: 'p_night', pos: '30% 50%', still: 1, live: 1, a: 'Haramain Pi', b: 'live and verified', t: 'See the live Pi rate in your currency. Every Haramain receipt can be verified on the Pi blockchain.' }
   ];
   var DUR = 6500, root = 'onboarding/';
   // live Pi rate shown on the phone in the last scene (real data from /pi-price; nothing shown until it arrives)
