@@ -1,4 +1,4 @@
-/* Haramain onboarding — six scenes that play like a short film (slow camera movement, auto-advance),
+/* Haramain onboarding — seven scenes that play like a short film (slow camera movement, auto-advance),
    swipe or tap Next to move, Skip jumps to the last page. Shown whenever the sign-in page would show. */
 (function () {
   'use strict';
@@ -7,6 +7,7 @@
     { img: 'p_kaaba', pos: '50% 40%', a: 'Experience', b: 'Makkah', t: 'Every ritual explained step by step, with Tawaf and Sa\'i counters and prayer times for the Haram.' },
     { img: 'p_madinah', pos: '50% 40%', a: 'Discover', b: 'Madinah', t: 'Visit the Prophet\'s Mosque ﷺ with duas, the Holy Quran and calm, clear guidance.' },
     { img: 'p_w_shop', pos: '50% 40%', still: 1, a: 'Pay shops', b: 'in seconds', t: 'Scan, pay and keep a verified receipt at shops and hotels around the Haram.' },
+    { img: 'p_w_family', pos: '50% 40%', still: 1, a: 'Pay together', b: 'as a family', t: 'Share hotel, transport and meals with your family, with a receipt for every payment.' },
     { img: 'p_w_group', pos: '50% 40%', still: 1, a: 'Share costs', b: 'with your group', t: 'Split transport, meals and stays with your Hajj group, and see who has paid at a glance.' },
     { img: 'p_night', pos: '30% 50%', still: 1, live: 1, a: 'Your Pi,', b: 'clear and verified', t: 'Live Pi rates in your currency, with receipts anyone can verify on the Pi blockchain.' }
   ];
