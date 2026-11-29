@@ -4,11 +4,9 @@
   'use strict';
   var STEPS = [
     { img: 'p_plane', pos: '38% 50%', a: 'Your Digital', b: 'Pilgrimage Companion', t: 'Hajj, Umrah, travel guidance and essential services in one connected platform.' },
-    { img: 'p_kaaba', pos: '50% 40%', a: 'Explore Makkah', b: 'with Confidence', t: 'Access pilgrimage guidance, ritual information and essential resources.' },
-    { img: 'p_madinah', pos: '50% 40%', a: 'Discover Madinah', b: 'with Ease', t: 'Explore Islamic resources, supplications and practical visitor guidance.' },
+    { img: 'p_kaaba', pos: '50% 40%', a: 'Makkah & Madinah', b: 'with Confidence', t: 'Guidance for Makkah and Madinah: rituals, supplications and essential resources.' },
     { img: 'p_w_shop', pos: '50% 40%', still: 1, a: 'Your Pi Wallet.', b: 'Seamlessly Integrated.', t: 'A dedicated digital wallet to send, receive, store and manage your Pi transactions.' },
     { img: 'p_w_family', pos: '50% 40%', still: 1, a: 'Send. Receive.', b: 'Pay with Pi.', t: 'Enjoy convenient Pi transfers, QR payments and transaction tracking.' },
-    { img: 'p_w_group', pos: '50% 40%', still: 1, a: 'Scan. Pay.', b: 'Instantly Confirmed.', t: 'Scan a payment QR code and get instant confirmation with a transaction ID.' },
     { img: 'p_night', pos: '50% 40%', still: 1, live: 1, a: 'Pilgrimage. Services.', b: 'Pi. All Connected.', t: 'Discover a connected digital experience for pilgrimage services and Pi-enabled payments.' }
   ];
   var DUR = 6500, root = 'onboarding/';
